@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #FAF9F6;
+  --bg-outer: #F2F0EB;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E5E7EB;
+  --ink-primary: #1E293B;
+  --ink-secondary: #475569;
+  --emerald-primary: #1E6B52;
+  --emerald-hover: #175440;
+  --amber-accent: #D97706;
+  --income-green: #15803D;
+  --expense-red: #B91C1C;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbars on horizontal pill filter bars while keeping touch scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================
+   SUBTLE OPERATE-MODE MOTION & TRANSITIONS
+   ========================================== */
+@keyframes kn-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes kn-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kn-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kn-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kn-animate-page {
+  animation: kn-page-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kn-animate-backdrop {
+  animation: kn-backdrop-in 180ms ease-out both;
+}
+
+.kn-animate-sheet {
+  animation: kn-sheet-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kn-animate-toast {
+  animation: kn-toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kn-animate-page,
+  .kn-animate-sheet,
+  .kn-animate-toast {
+    animation-name: kn-backdrop-in;
+    animation-duration: 120ms;
+    animation-timing-function: ease-out;
+  }
+
+  .kn-animate-backdrop {
+    animation-duration: 120ms;
+  }
 }
